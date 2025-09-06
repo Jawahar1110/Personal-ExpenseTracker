@@ -216,8 +216,9 @@ class _TransactionListState extends State<TransactionList> {
       setState(() => _isListening = true);
 
       if (await _audioRecorder.hasPermission()) {
-        await _audioRecorder
-            .start(const RecordConfig(encoder: AudioEncoder.wav, path: 'temp_audio.wav'));
+        await _audioRecorder.start(
+            const RecordConfig(encoder: AudioEncoder.wav),
+            path: 'temp_audio.wav');
 
         // Simulate voice recognition after 3 seconds
         await Future.delayed(const Duration(seconds: 3));
