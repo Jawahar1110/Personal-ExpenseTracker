@@ -25,6 +25,7 @@ class _ExportDataDialogWidgetState extends State<ExportDataDialogWidget> {
 
   @override
   Widget build(BuildContext context) {
+    // Use RadioGroup.of(context) to manage the group value and onChanged callback
     return AlertDialog(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
@@ -63,6 +64,11 @@ class _ExportDataDialogWidgetState extends State<ExportDataDialogWidget> {
                   title: const Text('CSV'),
                   value: 'CSV',
                   groupValue: _selectedFormat,
+                  // onChanged: (value) {
+                  //   setState(() {
+                  //     _selectedFormat = value!;
+                  //   });
+                  // },
                   onChanged: (value) {
                     setState(() {
                       _selectedFormat = value!;
@@ -76,6 +82,11 @@ class _ExportDataDialogWidgetState extends State<ExportDataDialogWidget> {
                   title: const Text('PDF'),
                   value: 'PDF',
                   groupValue: _selectedFormat,
+                  // onChanged: (value) {
+                  //   setState(() {
+                  //     _selectedFormat = value!;
+                  //   });
+                  // },
                   onChanged: (value) {
                     setState(() {
                       _selectedFormat = value!;

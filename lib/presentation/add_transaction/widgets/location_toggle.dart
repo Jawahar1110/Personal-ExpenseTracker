@@ -9,11 +9,11 @@ class LocationToggle extends StatelessWidget {
   final String? currentLocation;
 
   const LocationToggle({
-    Key? key,
+    super. key,
     required this.isLocationEnabled,
     required this.onToggle,
     this.currentLocation,
-  }) : super(key: key);
+  }) ;
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +64,9 @@ class LocationToggle extends StatelessWidget {
           Switch(
             value: isLocationEnabled,
             onChanged: onToggle,
-            activeColor: AppTheme.lightTheme.colorScheme.primary,
+            // Replaced deprecated activeColor with activeTrackColor and activeThumbColor
+            activeTrackColor: AppTheme.lightTheme.colorScheme.primary.withAlpha(77), // Mimic default track alpha
+            activeThumbColor: AppTheme.lightTheme.colorScheme.primary,
           ),
         ],
       ),

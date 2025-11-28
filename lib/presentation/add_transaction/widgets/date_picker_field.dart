@@ -8,10 +8,10 @@ class DatePickerField extends StatelessWidget {
   final ValueChanged<DateTime> onDateSelected;
 
   const DatePickerField({
-    Key? key,
+    super.key,
     required this.selectedDate,
     required this.onDateSelected,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

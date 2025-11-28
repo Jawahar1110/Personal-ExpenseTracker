@@ -9,10 +9,10 @@ class DescriptionField extends StatelessWidget {
   final List<String> recentDescriptions;
 
   const DescriptionField({
-    Key? key,
+    super.key,
     required this.controller,
     required this.recentDescriptions,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

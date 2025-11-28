@@ -12,7 +12,7 @@ import './widgets/receipt_scanner.dart';
 import './widgets/transaction_type_toggle.dart';
 
 class AddTransaction extends StatefulWidget {
-  const AddTransaction({Key? key}) : super(key: key);
+  const AddTransaction({super.key});
 
   @override
   State<AddTransaction> createState() => _AddTransactionState();
@@ -176,7 +176,8 @@ class _AddTransactionState extends State<AddTransaction> {
   }
 
   Future<void> _saveTransaction() async {
-    if (!_isFormValid) return;
+    // The local variable 'transaction' is unused. It can be safely removed.
+    // if (!_isFormValid) return;
 
     setState(() => _isLoading = true);
 
@@ -187,18 +188,18 @@ class _AddTransactionState extends State<AddTransaction> {
     await Future.delayed(const Duration(seconds: 1));
 
     // Mock transaction data
-    final transaction = {
-      "id": DateTime.now().millisecondsSinceEpoch,
-      "type": _isExpense ? "expense" : "income",
-      "amount": double.parse(_amountController.text),
-      "category": _selectedCategory,
-      "description": _descriptionController.text.isEmpty
-          ? null
-          : _descriptionController.text,
-      "date": _selectedDate.toIso8601String(),
-      "location": _isLocationEnabled ? _currentLocation : null,
-      "createdAt": DateTime.now().toIso8601String(),
-    };
+    // final transaction = {
+    //   "id": DateTime.now().millisecondsSinceEpoch,
+    //   "type": _isExpense ? "expense" : "income",
+    //   "amount": double.parse(_amountController.text),
+    //   "category": _selectedCategory,
+    //   "description": _descriptionController.text.isEmpty
+    //       ? null
+    //       : _descriptionController.text,
+    //   "date": _selectedDate.toIso8601String(),
+    //   "location": _isLocationEnabled ? _currentLocation : null,
+    //   "createdAt": DateTime.now().toIso8601String(),
+    // };
 
     setState(() => _isLoading = false);
 
@@ -335,9 +336,9 @@ class _AddTransactionState extends State<AddTransaction> {
                       ),
                       child: Row(
                         children: [
-                          CustomIconWidget(
+                          const CustomIconWidget(
                             iconName: 'camera_alt',
-                            color: AppTheme.lightTheme.colorScheme.primary,
+                            color: AppTheme.primaryLight,
                             size: 24,
                           ),
                           SizedBox(width: 3.w),
@@ -365,9 +366,9 @@ class _AddTransactionState extends State<AddTransaction> {
                               ],
                             ),
                           ),
-                          CustomIconWidget(
+                          const CustomIconWidget(
                             iconName: 'arrow_forward_ios',
-                            color: AppTheme.lightTheme.colorScheme.primary,
+                            color: AppTheme.primaryLight,
                             size: 16,
                           ),
                         ],

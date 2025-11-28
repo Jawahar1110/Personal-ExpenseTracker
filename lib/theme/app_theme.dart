@@ -98,9 +98,17 @@ class AppTheme {
       inversePrimary: primaryDark,
     ),
     scaffoldBackgroundColor: surfaceLight,
-    cardColor: cardLight,
-    dividerColor: dividerLight,
-
+    cardTheme: CardThemeData(
+      color: cardLight,
+      elevation: 1,
+      shadowColor: shadowLight,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+    ),
+    
     // AppBar theme for clean, professional appearance
     appBarTheme: AppBarTheme(
       backgroundColor: cardLight,
@@ -118,18 +126,6 @@ class AppTheme {
         color: textPrimaryLight,
         size: 24,
       ),
-    ),
-
-    // Card theme for transaction cards and data containers
-    cardTheme: CardTheme(
-      color: cardLight,
-      elevation: 1,
-      shadowColor: shadowLight,
-      surfaceTintColor: Colors.transparent,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
     ),
 
     // Bottom navigation theme
@@ -183,7 +179,7 @@ class AppTheme {
         foregroundColor: primaryLight,
         backgroundColor: Colors.transparent,
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-        side: BorderSide(color: borderLight, width: 1),
+        side: const BorderSide(color: borderLight, width: 1),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
         ),
@@ -220,23 +216,23 @@ class AppTheme {
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: borderLight, width: 1),
+        borderSide: const BorderSide(color: borderLight, width: 1),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: borderLight, width: 1),
+        borderSide: const BorderSide(color: borderLight, width: 1),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: primaryLight, width: 2),
+        borderSide: const BorderSide(color: primaryLight, width: 2),
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: warningLight, width: 1),
+        borderSide: const BorderSide(color: warningLight, width: 1),
       ),
       focusedErrorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: warningLight, width: 2),
+        borderSide: const BorderSide(color: warningLight, width: 2),
       ),
       labelStyle: GoogleFonts.inter(
         color: textSecondaryLight,
@@ -280,7 +276,7 @@ class AppTheme {
         return Colors.transparent;
       }),
       checkColor: WidgetStateProperty.all(Colors.white),
-      side: BorderSide(color: borderLight, width: 1),
+      side: const BorderSide(color: borderLight, width: 1),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(4),
       ),
@@ -314,7 +310,7 @@ class AppTheme {
     ),
 
     // Tab bar theme
-    tabBarTheme: TabBarTheme(
+    tabBarTheme: TabBarThemeData(
       labelColor: primaryLight,
       unselectedLabelColor: textMutedLight,
       indicatorColor: primaryLight,
@@ -357,7 +353,7 @@ class AppTheme {
         borderRadius: BorderRadius.circular(12),
       ),
       elevation: 4,
-    ), dialogTheme: DialogThemeData(backgroundColor: cardLight),
+    ), dialogTheme: const DialogThemeData(backgroundColor: cardLight),
   );
 
   /// Dark theme implementing Contemporary Financial Minimalism for dark mode
@@ -391,8 +387,16 @@ class AppTheme {
       inversePrimary: primaryLight,
     ),
     scaffoldBackgroundColor: surfaceDark,
-    cardColor: cardDark,
-    dividerColor: dividerDark,
+    cardTheme: CardThemeData(
+      color: cardDark,
+      elevation: 2,
+      shadowColor: shadowDark,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+    ),
 
     // AppBar theme for dark mode
     appBarTheme: AppBarTheme(
@@ -411,18 +415,6 @@ class AppTheme {
         color: textPrimaryDark,
         size: 24,
       ),
-    ),
-
-    // Card theme for dark mode
-    cardTheme: CardTheme(
-      color: cardDark,
-      elevation: 2,
-      shadowColor: shadowDark,
-      surfaceTintColor: Colors.transparent,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
     ),
 
     // Bottom navigation theme for dark mode
@@ -476,7 +468,7 @@ class AppTheme {
         foregroundColor: primaryDark,
         backgroundColor: Colors.transparent,
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-        side: BorderSide(color: borderDark, width: 1),
+        side: const BorderSide(color: borderDark, width: 1),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
         ),
@@ -513,23 +505,23 @@ class AppTheme {
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: borderDark, width: 1),
+        borderSide: const BorderSide(color: borderDark, width: 1),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: borderDark, width: 1),
+        borderSide: const BorderSide(color: borderDark, width: 1),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: primaryDark, width: 2),
+        borderSide: const BorderSide(color: primaryDark, width: 2),
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: warningDark, width: 1),
+        borderSide: const BorderSide(color: warningDark, width: 1),
       ),
       focusedErrorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: warningDark, width: 2),
+        borderSide: const BorderSide(color: warningDark, width: 2),
       ),
       labelStyle: GoogleFonts.inter(
         color: textSecondaryDark,
@@ -573,7 +565,7 @@ class AppTheme {
         return Colors.transparent;
       }),
       checkColor: WidgetStateProperty.all(textPrimaryLight),
-      side: BorderSide(color: borderDark, width: 1),
+      side: const BorderSide(color: borderDark, width: 1),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(4),
       ),
@@ -607,7 +599,7 @@ class AppTheme {
     ),
 
     // Tab bar theme for dark mode
-    tabBarTheme: TabBarTheme(
+    tabBarTheme: TabBarThemeData(
       labelColor: primaryDark,
       unselectedLabelColor: textMutedDark,
       indicatorColor: primaryDark,
@@ -650,7 +642,7 @@ class AppTheme {
         borderRadius: BorderRadius.circular(12),
       ),
       elevation: 4,
-    ), dialogTheme: DialogThemeData(backgroundColor: cardDark),
+    ), dialogTheme: const DialogThemeData(backgroundColor: cardDark),
   );
 
   /// Helper method to build text theme based on brightness

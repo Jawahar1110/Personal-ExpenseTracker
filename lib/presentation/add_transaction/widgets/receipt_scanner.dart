@@ -12,9 +12,9 @@ class ReceiptScanner extends StatefulWidget {
   final Function(String amount, String merchant) onReceiptScanned;
 
   const ReceiptScanner({
-    Key? key,
+    super.key,
     required this.onReceiptScanned,
-  }) : super(key: key);
+  });
 
   @override
   State<ReceiptScanner> createState() => _ReceiptScannerState();
@@ -25,7 +25,8 @@ class _ReceiptScannerState extends State<ReceiptScanner> {
   List<CameraDescription> _cameras = [];
   bool _isCameraInitialized = false;
   bool _isScanning = false;
-  XFile? _capturedImage;
+  // _capturedImage field is unused and can be safely removed.
+  // XFile? _capturedImage;
   final ImagePicker _imagePicker = ImagePicker();
 
   @override
@@ -99,7 +100,7 @@ class _ReceiptScannerState extends State<ReceiptScanner> {
 
     try {
       final XFile photo = await _cameraController!.takePicture();
-      setState(() => _capturedImage = photo);
+      // setState(() => _capturedImage = photo);
       await _processReceipt(photo);
     } catch (e) {
       debugPrint('Photo capture error: $e');
@@ -118,7 +119,7 @@ class _ReceiptScannerState extends State<ReceiptScanner> {
       );
 
       if (image != null) {
-        setState(() => _capturedImage = image);
+        // setState(() => _capturedImage = image);
         await _processReceipt(image);
       }
     } catch (e) {

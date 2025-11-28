@@ -11,11 +11,11 @@ class AmountInputField extends StatelessWidget {
   final String? errorText;
 
   const AmountInputField({
-    Key? key,
+    super.key,
     required this.controller,
     required this.isExpense,
     this.errorText,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

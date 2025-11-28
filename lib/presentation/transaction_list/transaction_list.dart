@@ -27,7 +27,7 @@ class _TransactionListState extends State<TransactionList> {
   bool _isMultiSelectMode = false;
   bool _isLoading = false;
   bool _isListening = false;
-  bool _isRefreshing = false;
+  // Removed unused field _isRefreshing
 
   // Mock transaction data
   final List<Map<String, dynamic>> _allTransactions = [
@@ -184,13 +184,15 @@ class _TransactionListState extends State<TransactionList> {
   }
 
   Future<void> _refreshTransactions() async {
-    setState(() => _isRefreshing = true);
+    // Removed _isRefreshing state management as it's not used by UI widgets directly.
+    // The RefreshIndicator handles its own visual state.
+    // setState(() => _isRefreshing = true);
 
     // Simulate refresh delay
     await Future.delayed(const Duration(seconds: 1));
 
     setState(() {
-      _isRefreshing = false;
+      // _isRefreshing = false;
       _filteredTransactions = List.from(_allTransactions);
     });
     _groupTransactionsByDate();

@@ -9,10 +9,10 @@ class TransactionTypeToggle extends StatelessWidget {
   final ValueChanged<bool> onToggle;
 
   const TransactionTypeToggle({
-    Key? key,
+    super.key,
     required this.isExpense,
     required this.onToggle,
-  }) : super(key: key);
+  }) ;
 
   @override
   Widget build(BuildContext context) {

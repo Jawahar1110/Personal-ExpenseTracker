@@ -7,7 +7,7 @@ import './widgets/date_range_selector.dart';
 import './widgets/spending_summary_card.dart';
 
 class Analytics extends StatefulWidget {
-  const Analytics({Key? key}) : super(key: key);
+  const Analytics({super. key}) ;
 
   @override
   State<Analytics> createState() => _AnalyticsState();

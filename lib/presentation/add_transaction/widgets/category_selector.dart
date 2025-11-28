@@ -9,11 +9,11 @@ class CategorySelector extends StatelessWidget {
   final List<Map<String, dynamic>> categories;
 
   const CategorySelector({
-    Key? key,
+    super.key,
     required this.selectedCategory,
     required this.onCategorySelected,
     required this.categories,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
