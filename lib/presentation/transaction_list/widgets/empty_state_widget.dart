@@ -11,13 +11,13 @@ class EmptyStateWidget extends StatelessWidget {
   final bool isSearchResult;
 
   const EmptyStateWidget({
-    Key? key,
+    super.key,
     required this.title,
     required this.subtitle,
     required this.buttonText,
     this.onButtonPressed,
     this.isSearchResult = false,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

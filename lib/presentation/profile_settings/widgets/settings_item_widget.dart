@@ -13,14 +13,14 @@ class SettingsItemWidget extends StatelessWidget {
   final bool showDivider;
 
   const SettingsItemWidget({
-    Key? key,
+    super.key,
     required this.title,
     this.subtitle,
     required this.iconName,
     this.onTap,
     this.trailing,
     this.showDivider = true,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

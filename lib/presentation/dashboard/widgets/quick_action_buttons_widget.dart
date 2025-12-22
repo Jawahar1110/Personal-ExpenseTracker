@@ -9,10 +9,10 @@ class QuickActionButtonsWidget extends StatelessWidget {
   final VoidCallback? onAddExpense;
 
   const QuickActionButtonsWidget({
-    Key? key,
+    super.key,
     this.onAddIncome,
     this.onAddExpense,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -65,8 +65,8 @@ class LocationToggle extends StatelessWidget {
             value: isLocationEnabled,
             onChanged: onToggle,
             // Replaced deprecated activeColor with activeTrackColor and activeThumbColor
-            activeTrackColor: AppTheme.lightTheme.colorScheme.primary.withAlpha(77), // Mimic default track alpha
-            activeThumbColor: AppTheme.lightTheme.colorScheme.primary,
+            activeTrackColor: AppTheme.lightTheme.colorScheme.primary.withValues(alpha: 0.3), // Mimic default track alpha
+            activeColor: AppTheme.lightTheme.colorScheme.primary,
           ),
         ],
       ),

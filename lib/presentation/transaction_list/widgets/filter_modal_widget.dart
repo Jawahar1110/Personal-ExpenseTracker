@@ -8,10 +8,10 @@ class FilterModalWidget extends StatefulWidget {
   final Function(Map<String, dynamic>) onFiltersApplied;
 
   const FilterModalWidget({
-    Key? key,
+    super.key,
     required this.currentFilters,
     required this.onFiltersApplied,
-  }) : super(key: key);
+  });
 
   @override
   State<FilterModalWidget> createState() => _FilterModalWidgetState();

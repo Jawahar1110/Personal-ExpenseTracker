@@ -93,8 +93,9 @@ class _ReceiptScannerState extends State<ReceiptScanner> {
   }
 
   Future<void> _capturePhoto() async {
-    if (_cameraController == null || !_cameraController!.value.isInitialized)
+    if (_cameraController == null || !_cameraController!.value.isInitialized) {
       return;
+    }
 
     setState(() => _isScanning = true);
 

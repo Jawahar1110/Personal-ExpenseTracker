@@ -8,9 +8,9 @@ class ExportDataDialogWidget extends StatefulWidget {
   final Function(String format, DateTimeRange dateRange) onExport;
 
   const ExportDataDialogWidget({
-    Key? key,
+    super.key,
     required this.onExport,
-  }) : super(key: key);
+  });
 
   @override
   State<ExportDataDialogWidget> createState() => _ExportDataDialogWidgetState();

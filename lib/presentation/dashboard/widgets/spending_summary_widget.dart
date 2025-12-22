@@ -11,12 +11,12 @@ class SpendingSummaryWidget extends StatelessWidget {
   final double topCategoryAmount;
 
   const SpendingSummaryWidget({
-    Key? key,
+    super.key,
     required this.totalSpent,
     required this.remainingBudget,
     required this.topCategory,
     required this.topCategoryAmount,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

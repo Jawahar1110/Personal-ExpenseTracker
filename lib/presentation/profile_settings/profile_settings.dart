@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../core/app_export.dart';
+import '../../core/services/supabase_service.dart';
 import '../../widgets/custom_icon_widget.dart';
 import './widgets/export_data_dialog_widget.dart';
 import './widgets/logout_button_widget.dart';
@@ -11,18 +12,19 @@ import './widgets/toggle_settings_item_widget.dart';
 import './widgets/user_profile_header_widget.dart';
 
 class ProfileSettings extends StatefulWidget {
-  const ProfileSettings({Key? key}) : super(key: key);
+  const ProfileSettings({super.key});
 
   @override
   State<ProfileSettings> createState() => _ProfileSettingsState();
 }
 
 class _ProfileSettingsState extends State<ProfileSettings> {
-  // Mock user data
+  // Mock user data - Updated with real email from Supabase
   final Map<String, dynamic> _userData = {
     "id": 1,
-    "name": "Sarah Johnson",
-    "email": "sarah.johnson@email.com",
+    "name":
+        "User", // Placeholder or fetch from a profiles table if you have one
+    "email": SupabaseService().currentUser?.email ?? "No Email",
     "avatar":
         "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400&h=400&fit=crop&crop=face",
     "accountCreated": "Jan 2024",

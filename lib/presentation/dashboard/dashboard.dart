@@ -3,6 +3,7 @@ import 'package:sizer/sizer.dart';
 import 'package:google_fonts/google_fonts.dart'; // Add this import
 
 import '../../core/app_export.dart';
+import '../../core/services/supabase_service.dart';
 import './widgets/balance_card_widget.dart';
 import './widgets/monthly_chart_widget.dart';
 import './widgets/quick_action_buttons_widget.dart';
@@ -10,7 +11,7 @@ import './widgets/recent_transactions_widget.dart';
 import './widgets/spending_summary_widget.dart';
 
 class Dashboard extends StatefulWidget {
-  const Dashboard({Key? key}) : super(key: key);
+  const Dashboard({super.key});
 
   @override
   State<Dashboard> createState() => _DashboardState();
@@ -21,75 +22,74 @@ class _DashboardState extends State<Dashboard> with TickerProviderStateMixin {
   bool _isRefreshing = false;
   int _selectedBottomIndex = 0;
 
-  // Mock data for dashboard
-  final List<Map<String, dynamic>> _mockTransactions = [
-    {
-      "id": 1,
-      "type": "expense",
-      "amount": 45.50,
-      "category": "Food",
-      "description": "Lunch at downtown restaurant",
-      "date": DateTime.now().subtract(const Duration(hours: 2)),
-    },
-    {
-      "id": 2,
-      "type": "income",
-      "amount": 2500.00,
-      "category": "Salary",
-      "description": "Monthly salary payment",
-      "date": DateTime.now().subtract(const Duration(days: 1)),
-    },
-    {
-      "id": 3,
-      "type": "expense",
-      "amount": 89.99,
-      "category": "Shopping",
-      "description": "New headphones from electronics store",
-      "date": DateTime.now().subtract(const Duration(days: 2)),
-    },
-    {
-      "id": 4,
-      "type": "expense",
-      "amount": 25.00,
-      "category": "Travel",
-      "description": "Uber ride to office",
-      "date": DateTime.now().subtract(const Duration(days: 3)),
-    },
-    {
-      "id": 5,
-      "type": "expense",
-      "amount": 120.00,
-      "category": "Bills",
-      "description": "Monthly internet bill payment",
-      "date": DateTime.now().subtract(const Duration(days: 4)),
-    },
-    {
-      "id": 6,
-      "type": "income",
-      "amount": 500.00,
-      "category": "Freelance",
-      "description": "Web development project payment",
-      "date": DateTime.now().subtract(const Duration(days: 5)),
-    },
-  ];
+  // No mock data
+  List<Map<String, dynamic>> _allTransactions = [];
 
-  final List<Map<String, dynamic>> _mockWeeklyData = [
-    {"day": "Monday", "amount": 45.50},
-    {"day": "Tuesday", "amount": 89.99},
-    {"day": "Wednesday", "amount": 25.00},
-    {"day": "Thursday", "amount": 120.00},
-    {"day": "Friday", "amount": 67.25},
-    {"day": "Saturday", "amount": 156.80},
-    {"day": "Sunday", "amount": 32.15},
-  ];
+  // Computed property for weekly data
+  List<Map<String, dynamic>> get _weeklyData {
+    final now = DateTime.now();
+    final List<Map<String, dynamic>> data = [];
+
+    // Initialize last 7 days with 0 amount
+    for (int i = 6; i >= 0; i--) {
+      final date = now.subtract(Duration(days: i));
+      final dayName = _getDayName(date.weekday);
+
+      // Calculate total expenses for this day
+      double amount = 0;
+      for (var transaction in _allTransactions) {
+        if (transaction['type'] == 'expense') {
+          final tDate = transaction['date'] as DateTime;
+          if (tDate.year == date.year &&
+              tDate.month == date.month &&
+              tDate.day == date.day) {
+            amount += (transaction['amount'] as num).toDouble();
+          }
+        }
+      }
+
+      data.add({
+        "day": dayName,
+        "amount": amount,
+      });
+    }
+
+    return data;
+  }
+
+  String _getDayName(int weekday) {
+    const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    return days[weekday - 1];
+  }
 
   @override
   void initState() {
     super.initState();
     _refreshController = AnimationController(
-      duration: const Duration(milliseconds: 1000),
       vsync: this,
+      duration: const Duration(milliseconds: 1000),
     );
+    _loadData();
+  }
+
+  Future<void> _loadData() async {
+    try {
+      final transactions = await SupabaseService().getTransactions();
+      setState(() {
+        _allTransactions = transactions.map((t) {
+          final newT = Map<String, dynamic>.from(t);
+          newT['date'] = DateTime.parse(t['date']);
+          newT['amount'] = (t['amount'] as num).toDouble();
+          return newT;
+        }).toList();
+      });
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error loading data: $e')),
+        );
+      }
+    }
   }
 
   @override
@@ -100,7 +100,7 @@ class _DashboardState extends State<Dashboard> with TickerProviderStateMixin {
 
   double get _totalBalance {
     double balance = 0;
-    for (var transaction in _mockTransactions) {
+    for (var transaction in _allTransactions) {
       final amount = transaction['amount'] as double;
       final type = transaction['type'] as String;
       balance += type == 'income' ? amount : -amount;
@@ -109,7 +109,7 @@ class _DashboardState extends State<Dashboard> with TickerProviderStateMixin {
   }
 
   double get _totalSpent {
-    return _mockTransactions
+    return _allTransactions
         .where((t) => (t['type'] as String) == 'expense')
         .fold(0.0, (sum, t) => sum + (t['amount'] as double));
   }
@@ -121,7 +121,7 @@ class _DashboardState extends State<Dashboard> with TickerProviderStateMixin {
 
   Map<String, double> get _categoryTotals {
     Map<String, double> totals = {};
-    for (var transaction in _mockTransactions) {
+    for (var transaction in _allTransactions) {
       if ((transaction['type'] as String) == 'expense') {
         final category = transaction['category'] as String;
         final amount = transaction['amount'] as double;
@@ -152,8 +152,9 @@ class _DashboardState extends State<Dashboard> with TickerProviderStateMixin {
 
     _refreshController.forward();
 
-    // Simulate network request
-    await Future.delayed(const Duration(seconds: 2));
+    _refreshController.forward();
+
+    await _loadData();
 
     _refreshController.reverse();
     setState(() {
@@ -178,7 +179,8 @@ class _DashboardState extends State<Dashboard> with TickerProviderStateMixin {
   }
 
   void _handleDayTap(int dayIndex) {
-    final dayData = _mockWeeklyData[dayIndex];
+    if (dayIndex >= _weeklyData.length) return;
+    final dayData = _weeklyData[dayIndex];
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
@@ -220,7 +222,7 @@ class _DashboardState extends State<Dashboard> with TickerProviderStateMixin {
                     Navigator.pushNamed(context, '/add-transaction'),
               ),
               RecentTransactionsWidget(
-                transactions: _mockTransactions,
+                transactions: _allTransactions.take(5).toList(),
                 onTransactionTap: _handleTransactionTap,
                 onTransactionLongPress: _handleTransactionLongPress,
               ),
@@ -231,7 +233,7 @@ class _DashboardState extends State<Dashboard> with TickerProviderStateMixin {
                 topCategoryAmount: _topCategoryAmount,
               ),
               MonthlyChartWidget(
-                weeklyData: _mockWeeklyData,
+                weeklyData: _weeklyData,
                 onDayTap: _handleDayTap,
               ),
               SizedBox(height: 10.h), // Space for FAB

@@ -11,13 +11,13 @@ class SpendingSummaryCard extends StatelessWidget {
   final Color cardColor;
 
   const SpendingSummaryCard({
-    Key? key,
+    super.key,
     required this.title,
     required this.amount,
     required this.changePercentage,
     required this.isPositive,
     required this.cardColor,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

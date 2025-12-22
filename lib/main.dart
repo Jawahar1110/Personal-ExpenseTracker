@@ -2,11 +2,23 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:sizer/sizer.dart';
 
+import 'dart:convert';
 import '../core/app_export.dart';
 import '../widgets/custom_error_widget.dart';
+import 'core/services/supabase_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Load environment variables
+  final String envString = await rootBundle.loadString('env.json');
+  final Map<String, dynamic> env = json.decode(envString);
+
+  // Initialize Supabase
+  await SupabaseService().initialize(
+    url: env['SUPABASE_URL'],
+    anonKey: env['SUPABASE_ANON_KEY'],
+  );
 
   // Renamed _hasShownError to hasShownError
   bool hasShownError = false;

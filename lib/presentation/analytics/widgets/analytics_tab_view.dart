@@ -10,7 +10,7 @@ class AnalyticsTabView extends StatefulWidget {
   const AnalyticsTabView({
     super.key,
     required this.selectedRange,
-  }) ;
+  });
 
   @override
   State<AnalyticsTabView> createState() => _AnalyticsTabViewState();
@@ -155,7 +155,7 @@ class _AnalyticsTabViewState extends State<AnalyticsTabView>
               boxShadow: [
                 BoxShadow(
                   color: AppTheme.lightTheme.colorScheme.shadow
-                      .withOpacity(0.1),
+                      .withValues(alpha: 0.1),
                   blurRadius: 8,
                   offset: const Offset(0, 2),
                 ),
@@ -167,9 +167,8 @@ class _AnalyticsTabViewState extends State<AnalyticsTabView>
                 maxY: 350,
                 barTouchData: BarTouchData(
                   touchTooltipData: BarTouchTooltipData(
-                    tooltipBgColor: AppTheme
-                        .lightTheme.colorScheme.onSurface
-                        .withOpacity(0.8),
+                    tooltipBgColor: AppTheme.lightTheme.colorScheme.onSurface
+                        .withValues(alpha: 0.8),
                     getTooltipItem: (group, groupIndex, rod, rodIndex) {
                       final data = monthlyData[group.x.toInt()];
                       return BarTooltipItem(
@@ -285,7 +284,7 @@ class _AnalyticsTabViewState extends State<AnalyticsTabView>
               boxShadow: [
                 BoxShadow(
                   color: AppTheme.lightTheme.colorScheme.shadow
-                      .withOpacity(0.1),
+                      .withValues(alpha: 0.1),
                   blurRadius: 8,
                   offset: const Offset(0, 2),
                 ),
@@ -339,7 +338,7 @@ class _AnalyticsTabViewState extends State<AnalyticsTabView>
                     boxShadow: [
                       BoxShadow(
                         color: AppTheme.lightTheme.colorScheme.shadow
-                            .withOpacity(0.1),
+                            .withValues(alpha: 0.1),
                         blurRadius: 4,
                         offset: const Offset(0, 1),
                       ),
@@ -431,7 +430,7 @@ class _AnalyticsTabViewState extends State<AnalyticsTabView>
               boxShadow: [
                 BoxShadow(
                   color: AppTheme.lightTheme.colorScheme.shadow
-                      .withOpacity(0.1),
+                      .withValues(alpha: 0.1),
                   blurRadius: 8,
                   offset: const Offset(0, 2),
                 ),
@@ -446,7 +445,7 @@ class _AnalyticsTabViewState extends State<AnalyticsTabView>
                   getDrawingHorizontalLine: (value) {
                     return FlLine(
                       color: AppTheme.lightTheme.colorScheme.outline
-                          .withOpacity(0.3),
+                          .withValues(alpha: 0.3),
                       strokeWidth: 1,
                     );
                   },
@@ -521,7 +520,7 @@ class _AnalyticsTabViewState extends State<AnalyticsTabView>
                     belowBarData: BarAreaData(
                       show: true,
                       color: AppTheme.lightTheme.colorScheme.secondary
-                          .withOpacity(0.1),
+                          .withValues(alpha: 0.1),
                     ),
                   ),
                   LineChartBarData(
@@ -547,15 +546,14 @@ class _AnalyticsTabViewState extends State<AnalyticsTabView>
                     belowBarData: BarAreaData(
                       show: true,
                       color: AppTheme.lightTheme.colorScheme.error
-                          .withOpacity(0.1),
+                          .withValues(alpha: 0.1),
                     ),
                   ),
                 ],
                 lineTouchData: LineTouchData(
                   touchTooltipData: LineTouchTooltipData(
-                    tooltipBgColor: AppTheme
-                        .lightTheme.colorScheme.onSurface
-                        .withOpacity(0.8),
+                    tooltipBgColor: AppTheme.lightTheme.colorScheme.onSurface
+                        .withValues(alpha: 0.8),
                     getTooltipItems: (List<LineBarSpot> touchedBarSpots) {
                       return touchedBarSpots.map((barSpot) {
                         final isIncome = barSpot.barIndex == 0;
@@ -598,7 +596,7 @@ class _AnalyticsTabViewState extends State<AnalyticsTabView>
         boxShadow: [
           BoxShadow(
             color:
-                AppTheme.lightTheme.colorScheme.shadow.withOpacity(0.1),
+                AppTheme.lightTheme.colorScheme.shadow.withValues(alpha: 0.1),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -637,7 +635,7 @@ class _AnalyticsTabViewState extends State<AnalyticsTabView>
                 ],
               ),
             );
-          }).toList(),
+          }),
         ],
       ),
     );

@@ -9,10 +9,10 @@ class BiometricAuthWidget extends StatelessWidget {
   final bool isEnabled;
 
   const BiometricAuthWidget({
-    Key? key,
+    super.key,
     this.onBiometricPressed,
     this.isEnabled = true,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -10,12 +10,12 @@ class SearchBarWidget extends StatefulWidget {
   final bool isListening;
 
   const SearchBarWidget({
-    Key? key,
+    super.key,
     required this.searchQuery,
     required this.onSearchChanged,
     this.onVoiceSearch,
     this.isListening = false,
-  }) : super(key: key);
+  });
 
   @override
   State<SearchBarWidget> createState() => _SearchBarWidgetState();

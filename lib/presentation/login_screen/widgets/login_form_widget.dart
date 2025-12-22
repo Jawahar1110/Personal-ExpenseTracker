@@ -11,13 +11,13 @@ class LoginFormWidget extends StatefulWidget {
   final VoidCallback onForgotPassword;
 
   const LoginFormWidget({
-    Key? key,
+    super.key,
     required this.emailController,
     required this.passwordController,
     required this.isLoading,
     required this.onLogin,
     required this.onForgotPassword,
-  }) : super(key: key);
+  });
 
   @override
   State<LoginFormWidget> createState() => _LoginFormWidgetState();

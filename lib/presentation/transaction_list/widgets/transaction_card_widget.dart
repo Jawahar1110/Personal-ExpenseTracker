@@ -14,7 +14,7 @@ class TransactionCardWidget extends StatelessWidget {
   final bool isSelected;
 
   const TransactionCardWidget({
-    Key? key,
+    super.key,
     required this.transaction,
     this.onEdit,
     this.onDuplicate,
@@ -22,7 +22,7 @@ class TransactionCardWidget extends StatelessWidget {
     this.onDelete,
     this.onTap,
     this.isSelected = false,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -274,7 +274,7 @@ class TransactionCardWidget extends StatelessWidget {
     } else if (difference == 1) {
       return 'Yesterday';
     } else if (difference < 7) {
-      return '${difference} days ago';
+      return '$difference days ago';
     } else {
       return '${date.day}/${date.month}/${date.year}';
     }

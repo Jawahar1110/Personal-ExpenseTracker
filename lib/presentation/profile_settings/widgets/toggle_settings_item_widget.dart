@@ -13,14 +13,14 @@ class ToggleSettingsItemWidget extends StatelessWidget {
   final bool showDivider;
 
   const ToggleSettingsItemWidget({
-    Key? key,
+    super.key,
     required this.title,
     this.subtitle,
     required this.iconName,
     required this.value,
     required this.onChanged,
     this.showDivider = true,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

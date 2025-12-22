@@ -10,11 +10,11 @@ class DateSectionHeaderWidget extends StatelessWidget {
   final int transactionCount;
 
   const DateSectionHeaderWidget({
-    Key? key,
+    super.key,
     required this.date,
     required this.totalAmount,
     required this.transactionCount,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

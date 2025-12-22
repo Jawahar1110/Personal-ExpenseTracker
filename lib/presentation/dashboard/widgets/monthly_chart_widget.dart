@@ -10,10 +10,10 @@ class MonthlyChartWidget extends StatefulWidget {
   final Function(int)? onDayTap;
 
   const MonthlyChartWidget({
-    Key? key,
+    super.key,
     required this.weeklyData,
     this.onDayTap,
-  }) : super(key: key);
+  });
 
   @override
   State<MonthlyChartWidget> createState() => _MonthlyChartWidgetState();

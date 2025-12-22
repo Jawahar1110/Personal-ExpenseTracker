@@ -4,7 +4,7 @@ import 'package:sizer/sizer.dart';
 import '../../../core/app_export.dart';
 
 class SecurityIndicatorWidget extends StatelessWidget {
-  const SecurityIndicatorWidget({Key? key}) : super(key: key);
+  const SecurityIndicatorWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

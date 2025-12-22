@@ -2,13 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:sizer/sizer.dart';
 
+import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/app_export.dart';
+import '../../core/services/supabase_service.dart';
 import './widgets/biometric_auth_widget.dart';
 import './widgets/login_form_widget.dart';
 import './widgets/security_indicator_widget.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({Key? key}) : super(key: key);
+  const LoginScreen({super.key});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -28,12 +30,6 @@ class _LoginScreenState extends State<LoginScreen>
   late AnimationController _shakeController;
   late Animation<double> _shakeAnimation;
 
-  // Mock credentials for testing
-  final Map<String, String> _mockCredentials = {
-    'admin@expense.com': 'admin123',
-    'user@expense.com': 'user123',
-    'demo@expense.com': 'demo123',
-  };
 
   @override
   void initState() {
@@ -69,42 +65,32 @@ class _LoginScreenState extends State<LoginScreen>
       _errorMessage = null;
     });
 
-    // Dismiss keyboard
     FocusScope.of(context).unfocus();
 
     try {
-      // Simulate network delay
-      await Future.delayed(const Duration(seconds: 2));
-
       final email = _emailController.text.trim();
       final password = _passwordController.text;
 
-      // Validate credentials
-      if (_mockCredentials.containsKey(email) &&
-          _mockCredentials[email] == password) {
-        // Success - trigger haptic feedback
-        HapticFeedback.lightImpact();
-
-        // Navigate to dashboard
+      await SupabaseService().signIn(email: email, password: password);
+      
+      HapticFeedback.lightImpact();
+      if (mounted) {
         Navigator.pushReplacementNamed(context, '/dashboard');
-      } else {
-        _failedAttempts++;
-
-        if (_failedAttempts >= 3) {
-          setState(() {
-            _isAccountLocked = true;
-          });
-          _showErrorMessage(
-              'Too many failed attempts. Account locked for security.');
-        } else {
-          _showErrorMessage(
-              'Invalid email or password. ${3 - _failedAttempts} attempts remaining.');
-        }
-
-        // Shake animation for failed login
-        _shakeController.forward().then((_) => _shakeController.reverse());
-        HapticFeedback.heavyImpact();
       }
+    } on AuthException catch (e) {
+      _failedAttempts++;
+      if (_failedAttempts >= 3) {
+        setState(() {
+          _isAccountLocked = true;
+        });
+        _showErrorMessage(
+            'Too many failed attempts. Account locked for security.');
+      } else {
+         _showErrorMessage(e.message);
+      }
+      
+      _shakeController.forward().then((_) => _shakeController.reverse());
+      HapticFeedback.heavyImpact();
     } catch (e) {
       _showErrorMessage(
           'Login failed. Please check your connection and try again.');
@@ -173,38 +159,49 @@ class _LoginScreenState extends State<LoginScreen>
     );
   }
 
-  void _handleSignUp() {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text('Sign Up'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Sign up functionality coming soon!'),
-            SizedBox(height: 2.h),
-            Text('Demo Credentials:',
-                style: TextStyle(fontWeight: FontWeight.bold)),
-            SizedBox(height: 1.h),
-            ..._mockCredentials.entries
-                .map((entry) => Padding(
-                      padding: EdgeInsets.only(bottom: 0.5.h),
-                      child: Text('${entry.key} / ${entry.value}',
-                          style: TextStyle(
-                              fontFamily: 'monospace', fontSize: 12.sp)),
-                    ))
-                .toList(),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text('OK'),
+  Future<void> _handleSignUp() async {
+      setState(() {
+      _isLoading = true;
+      _errorMessage = null;
+    });
+
+    try {
+       final email = _emailController.text.trim();
+       final password = _passwordController.text;
+       
+       if (email.isEmpty || password.isEmpty) {
+         _showErrorMessage('Please enter email and password to sign up');
+         return;
+       }
+
+       await SupabaseService().signUp(email: email, password: password);
+       
+       if (mounted) {
+        showDialog(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Text('Sign Up Successful'),
+            content: Text('Please check your email to confirm your account.'),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: Text('OK'),
+              ),
+            ],
           ),
-        ],
-      ),
-    );
+        );
+       }
+    } on AuthException catch (e) {
+      _showErrorMessage(e.message);
+    } catch (e) {
+      _showErrorMessage('Sign up failed: $e');
+    } finally {
+       if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
   }
 
   @override

@@ -9,10 +9,10 @@ class BalanceCardWidget extends StatefulWidget {
   final VoidCallback? onToggleVisibility;
 
   const BalanceCardWidget({
-    Key? key,
+    super.key,
     required this.totalBalance,
     this.onToggleVisibility,
-  }) : super(key: key);
+  });
 
   @override
   State<BalanceCardWidget> createState() => _BalanceCardWidgetState();

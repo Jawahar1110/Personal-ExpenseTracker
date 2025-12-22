@@ -9,10 +9,10 @@ class DateRangeSelector extends StatefulWidget {
   final String selectedRange;
 
   const DateRangeSelector({
-    Key? key,
+    super.key,
     required this.onRangeSelected,
     required this.selectedRange,
-  }) : super(key: key);
+  });
 
   @override
   State<DateRangeSelector> createState() => _DateRangeSelectorState();
@@ -28,7 +28,7 @@ class _DateRangeSelectorState extends State<DateRangeSelector> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       height: 5.h,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,

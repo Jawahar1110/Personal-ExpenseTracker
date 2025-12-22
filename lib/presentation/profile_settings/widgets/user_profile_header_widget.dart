@@ -11,13 +11,13 @@ class UserProfileHeaderWidget extends StatelessWidget {
   final VoidCallback? onEditProfile;
 
   const UserProfileHeaderWidget({
-    Key? key,
+    super.key,
     required this.userName,
     required this.userEmail,
     required this.accountCreationDate,
     this.avatarUrl,
     this.onEditProfile,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

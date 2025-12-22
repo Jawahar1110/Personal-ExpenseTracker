@@ -7,7 +7,6 @@ import '../presentation/profile_settings/profile_settings.dart';
 import '../presentation/analytics/analytics.dart';
 
 class AppRoutes {
-  // TODO: Add your routes here
   static const String initial = '/';
   static const String transactionList = '/transaction-list';
   static const String login = '/login-screen';
@@ -24,6 +23,5 @@ class AppRoutes {
     addTransaction: (context) => const AddTransaction(),
     profileSettings: (context) => const ProfileSettings(),
     analytics: (context) => const Analytics(),
-    // TODO: Add your other routes here
   };
 }

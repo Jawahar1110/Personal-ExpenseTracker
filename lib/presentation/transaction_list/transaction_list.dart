@@ -4,6 +4,7 @@ import 'package:record/record.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../core/app_export.dart';
+import '../../core/services/supabase_service.dart';
 import './widgets/date_section_header_widget.dart';
 import './widgets/empty_state_widget.dart';
 import './widgets/filter_modal_widget.dart';
@@ -11,7 +12,7 @@ import './widgets/search_bar_widget.dart';
 import './widgets/transaction_card_widget.dart';
 
 class TransactionList extends StatefulWidget {
-  const TransactionList({Key? key}) : super(key: key);
+  const TransactionList({super.key});
 
   @override
   State<TransactionList> createState() => _TransactionListState();
@@ -23,115 +24,50 @@ class _TransactionListState extends State<TransactionList> {
 
   String _searchQuery = '';
   Map<String, dynamic> _activeFilters = {};
-  List<String> _selectedTransactionIds = [];
+  final List<String> _selectedTransactionIds = [];
   bool _isMultiSelectMode = false;
   bool _isLoading = false;
   bool _isListening = false;
   // Removed unused field _isRefreshing
 
-  // Mock transaction data
-  final List<Map<String, dynamic>> _allTransactions = [
-    {
-      "id": "1",
-      "type": "expense",
-      "amount": 45.50,
-      "category": "Food",
-      "description": "Lunch at Italian Restaurant",
-      "date": DateTime.now().subtract(const Duration(hours: 2)),
-      "notes": "Business lunch with client"
-    },
-    {
-      "id": "2",
-      "type": "income",
-      "amount": 2500.00,
-      "category": "Salary",
-      "description": "Monthly Salary",
-      "date": DateTime.now().subtract(const Duration(days: 1)),
-      "notes": "December salary payment"
-    },
-    {
-      "id": "3",
-      "type": "expense",
-      "amount": 89.99,
-      "category": "Shopping",
-      "description": "Online Shopping - Electronics",
-      "date": DateTime.now().subtract(const Duration(days: 1)),
-      "notes": "Wireless headphones"
-    },
-    {
-      "id": "4",
-      "type": "expense",
-      "amount": 25.00,
-      "category": "Travel",
-      "description": "Uber Ride",
-      "date": DateTime.now().subtract(const Duration(days: 2)),
-      "notes": "Airport pickup"
-    },
-    {
-      "id": "5",
-      "type": "income",
-      "amount": 750.00,
-      "category": "Freelance",
-      "description": "Web Development Project",
-      "date": DateTime.now().subtract(const Duration(days: 2)),
-      "notes": "Client payment for website"
-    },
-    {
-      "id": "6",
-      "type": "expense",
-      "amount": 120.00,
-      "category": "Bills",
-      "description": "Electricity Bill",
-      "date": DateTime.now().subtract(const Duration(days: 3)),
-      "notes": "Monthly utility payment"
-    },
-    {
-      "id": "7",
-      "type": "expense",
-      "amount": 35.75,
-      "category": "Entertainment",
-      "description": "Movie Tickets",
-      "date": DateTime.now().subtract(const Duration(days: 3)),
-      "notes": "Weekend movie with friends"
-    },
-    {
-      "id": "8",
-      "type": "expense",
-      "amount": 65.00,
-      "category": "Health",
-      "description": "Doctor Consultation",
-      "date": DateTime.now().subtract(const Duration(days: 4)),
-      "notes": "Regular checkup"
-    },
-    {
-      "id": "9",
-      "type": "income",
-      "amount": 200.00,
-      "category": "Investment",
-      "description": "Dividend Payment",
-      "date": DateTime.now().subtract(const Duration(days: 5)),
-      "notes": "Quarterly dividend from stocks"
-    },
-    {
-      "id": "10",
-      "type": "expense",
-      "amount": 180.00,
-      "category": "Education",
-      "description": "Online Course Subscription",
-      "date": DateTime.now().subtract(const Duration(days: 6)),
-      "notes": "Annual subscription renewal"
-    },
-  ];
-
+  // No mock data needed anymore
+  List<Map<String, dynamic>> _allTransactions = [];
   List<Map<String, dynamic>> _filteredTransactions = [];
   Map<String, List<Map<String, dynamic>>> _groupedTransactions = {};
 
   @override
   void initState() {
     super.initState();
-    _filteredTransactions = List.from(_allTransactions);
-    _groupTransactionsByDate();
+    _loadTransactions();
     _scrollController.addListener(_onScroll);
+  }
+
+  Future<void> _loadTransactions() async {
+    try {
+      setState(() => _isLoading = true);
+      final transactions = await SupabaseService().getTransactions();
+
+      // Convert date string to DateTime object
+      _allTransactions = transactions.map((t) {
+        final newT = Map<String, dynamic>.from(t);
+        newT['date'] = DateTime.parse(t['date']);
+        newT['amount'] = (t['amount'] as num).toDouble();
+        return newT;
+      }).toList();
+
+      _filteredTransactions = List.from(_allTransactions);
+      _groupTransactionsByDate();
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Error loading transactions: $e')),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
+    }
   }
 
   @override
@@ -174,28 +110,10 @@ class _TransactionListState extends State<TransactionList> {
 
   Future<void> _loadMoreTransactions() async {
     if (_isLoading) return;
-
-    setState(() => _isLoading = true);
-
-    // Simulate loading delay
-    await Future.delayed(const Duration(seconds: 1));
-
-    setState(() => _isLoading = false);
   }
 
   Future<void> _refreshTransactions() async {
-    // Removed _isRefreshing state management as it's not used by UI widgets directly.
-    // The RefreshIndicator handles its own visual state.
-    // setState(() => _isRefreshing = true);
-
-    // Simulate refresh delay
-    await Future.delayed(const Duration(seconds: 1));
-
-    setState(() {
-      // _isRefreshing = false;
-      _filteredTransactions = List.from(_allTransactions);
-    });
-    _groupTransactionsByDate();
+    await _loadTransactions();
   }
 
   void _onSearchChanged(String query) {
@@ -353,14 +271,29 @@ class _TransactionListState extends State<TransactionList> {
             child: const Text('Cancel'),
           ),
           TextButton(
-            onPressed: () {
+            onPressed: () async {
               setState(() {
-                _allTransactions.removeWhere((transaction) =>
-                    _selectedTransactionIds.contains(transaction['id']));
-                _filterTransactions();
-                _clearSelection();
+                _isLoading = true;
               });
               Navigator.pop(context);
+
+              try {
+                for (final id in _selectedTransactionIds) {
+                  await SupabaseService().deleteTransaction(id);
+                }
+                await _loadTransactions();
+                if (mounted) {
+                  _clearSelection();
+                }
+              } catch (e) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Error deleting: $e')),
+                );
+              } finally {
+                setState(() {
+                  _isLoading = false;
+                });
+              }
             },
             child: const Text('Delete'),
           ),
@@ -388,9 +321,12 @@ class _TransactionListState extends State<TransactionList> {
     int count = 0;
     if (_activeFilters['dateRange'] != null) count++;
     if (_activeFilters['categories'] != null &&
-        (_activeFilters['categories'] as List).isNotEmpty) count++;
-    if (_activeFilters['type'] != null && _activeFilters['type'] != 'all')
+        (_activeFilters['categories'] as List).isNotEmpty) {
       count++;
+    }
+    if (_activeFilters['type'] != null && _activeFilters['type'] != 'all') {
+      count++;
+    }
     if (_activeFilters['amountRange'] != null) {
       final range = _activeFilters['amountRange'] as RangeValues;
       if (range.start > 0 || range.end < 10000) count++;
@@ -611,25 +547,41 @@ class _TransactionListState extends State<TransactionList> {
                                 onDelete: () {
                                   showDialog(
                                     context: context,
-                                    builder: (context) => AlertDialog(
+                                    builder: (dialogContext) => AlertDialog(
                                       title: const Text('Delete Transaction'),
                                       content: const Text(
                                           'Are you sure you want to delete this transaction?'),
                                       actions: [
                                         TextButton(
                                           onPressed: () =>
-                                              Navigator.pop(context),
+                                              Navigator.pop(dialogContext),
                                           child: const Text('Cancel'),
                                         ),
                                         TextButton(
-                                          onPressed: () {
-                                            setState(() {
-                                              _allTransactions.removeWhere(
-                                                  (t) =>
-                                                      t['id'] == transactionId);
-                                              _filterTransactions();
-                                            });
-                                            Navigator.pop(context);
+                                          onPressed: () async {
+                                            Navigator.pop(dialogContext);
+                                            try {
+                                              setState(() => _isLoading = true);
+                                              await SupabaseService()
+                                                  .deleteTransaction(
+                                                      transactionId);
+                                              await _loadTransactions();
+                                            } catch (e) {
+                                              if (mounted) {
+                                                ScaffoldMessenger.of(
+                                                        this.context)
+                                                    .showSnackBar(
+                                                  SnackBar(
+                                                      content: Text(
+                                                          'Error deleting: $e')),
+                                                );
+                                              }
+                                            } finally {
+                                              if (mounted && _isLoading) {
+                                                setState(
+                                                    () => _isLoading = false);
+                                              }
+                                            }
                                           },
                                           child: const Text('Delete'),
                                         ),
@@ -638,7 +590,7 @@ class _TransactionListState extends State<TransactionList> {
                                   );
                                 },
                               );
-                            }).toList(),
+                            }),
                           ],
                         );
                       },

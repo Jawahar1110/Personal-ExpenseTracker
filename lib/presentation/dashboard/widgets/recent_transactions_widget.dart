@@ -10,11 +10,11 @@ class RecentTransactionsWidget extends StatelessWidget {
   final Function(Map<String, dynamic>)? onTransactionLongPress;
 
   const RecentTransactionsWidget({
-    Key? key,
+    super.key,
     required this.transactions,
     this.onTransactionTap,
     this.onTransactionLongPress,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -250,7 +250,7 @@ class RecentTransactionsWidget extends StatelessWidget {
     } else if (difference == 1) {
       return 'Yesterday';
     } else if (difference < 7) {
-      return '${difference} days ago';
+      return '$difference days ago';
     } else {
       return '${date.day}/${date.month}/${date.year}';
     }
